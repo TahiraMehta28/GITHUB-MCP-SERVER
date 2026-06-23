@@ -1,67 +1,178 @@
 # 🐙 Repository Management Assistant
 
-A Streamlit-powered dashboard that enables users to query, audit, and analyze GitHub repositories using natural language commands. The application leverages the Model Context Protocol (MCP) to interface directly with GitHub's APIs.
+A **Streamlit-powered dashboard** that enables users to query, audit, and analyze GitHub repositories using natural language commands.
+The application leverages the **Model Context Protocol (MCP)** to interface directly with GitHub's APIs and uses **OpenAI** for intelligent query interpretation.
 
-## Features
+---
 
-- **Natural Language Parsing**: Ask questions about repositories in simple English.
-- **Repository Analysis**: Inspect active issues, pull requests, files, and recent commits.
-- **Workspace Tool Routing**: Integrates the official GitHub MCP server to securely fetch metrics.
-- **Structured Outputs**: Formats data, code quality metrics, and list updates in clean markdown tables.
+## 🚀 Features
 
-## System Setup
+* **Natural Language Queries**
+  Ask questions about repositories in simple English.
 
-### Prerequisites
+* **Repository Analysis**
+  Inspect:
 
-- **Python 3.8+**
-- **Node.js**: Used to run the official GitHub MCP Server locally. Ensure Node.js is installed.
-- **Groq AI Key**: Used to interpret user queries.
-- **GitHub Personal Access Token**: Used to fetch data from target repositories.
+  * Active issues
+  * Pull requests
+  * Files
+  * Recent commits
 
-### Installation
+* **MCP Integration**
+  Securely connects to GitHub using the official MCP server.
 
-1. Navigate to this agent's folder:
+* **AI-Powered Insights (OpenAI)**
+  Converts user queries into actionable API calls.
+
+* **Structured Outputs**
+  Clean markdown tables for:
+
+  * Metrics
+  * Code insights
+  * Activity summaries
+
+---
+
+## 🛠️ System Setup
+
+### ✅ Prerequisites
+
+* **Python 3.8+**
+* **Node.js** (required for MCP server)
+* **OpenAI API Key**
+* **GitHub Personal Access Token**
+
+---
+
+## 📦 Installation
+
+1. Navigate to the project folder:
+
    ```bash
    cd mcp_integrations_agents/github_mcp_agent
    ```
 
 2. Install dependencies:
+
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Ensure Node.js is installed and running:
+3. Verify Node.js installation:
+
    ```bash
    node --version
    ```
 
-4. Retrieve access tokens:
-   - **Groq AI Key**: From your [Groq Platform](https://console.groq.com/keys).
-   - **GitHub Token**: Create a token at `github.com/settings/tokens` with `repo` scope.
+---
 
-## Launching the Console
+## 🔑 API Keys Setup
 
-1. Run the Streamlit console:
-   ```bash
-   streamlit run github_agent.py
+### OpenAI API Key
+
+* Get your key from: https://platform.openai.com/api-keys
+
+### GitHub Token
+
+* Generate from: https://github.com/settings/tokens
+* Required scope:
+
+  * `repo`
+
+---
+
+## ▶️ Running the Application
+
+Start the Streamlit dashboard:
+
+```bash
+streamlit run github_agent.py
+```
+
+---
+
+## 💻 Using the Dashboard
+
+1. Enter:
+
+   * OpenAI API Key
+   * GitHub Token
+
+2. Provide repository name:
+
+   ```
+   owner/repo
    ```
 
-2. Inside the dashboard:
-   - Provide your Groq AI Key and GitHub Token in the credentials section.
-   - Provide your target repository name (e.g., `psf/requests`).
-   - Select a query category or type a custom command.
-   - Click **Run Query** to view results.
+   Example:
 
-## Sample Prompts
+   ```
+   psf/requests
+   ```
 
-### Issue Audits
-- `Find issues matching a specific labels`
-- `Retrieve highly discussed issues`
+3. Choose:
 
-### Pull Request Reviews
-- `List PRs awaiting review`
-- `Fetch recently completed pull requests`
+   * Predefined query
+     OR
+   * Custom natural language query
 
-### Codebase Metrics
-- `Calculate codebase health indicators`
-- `Graph developer action patterns`
+4. Click **Run Query**
+
+---
+
+## 🧠 Sample Prompts
+
+### 🔍 Issue Analysis
+
+* Find issues with specific labels
+* Show most discussed issues
+
+### 🔀 Pull Requests
+
+* List PRs awaiting review
+* Fetch recently merged PRs
+
+### 📊 Code Insights
+
+* Analyze repository health
+* Show contributor activity trends
+* Identify frequently modified files
+
+---
+
+## ⚙️ Tech Stack
+
+* **Frontend**: Streamlit
+* **Backend**: Python
+* **AI Engine**: OpenAI API
+* **Protocol Layer**: MCP (Model Context Protocol)
+* **Data Source**: GitHub API
+
+---
+
+## 📌 Notes
+
+* Ensure your GitHub token has proper permissions.
+* Keep your API keys secure.
+* MCP server must be running properly for full functionality.
+
+---
+
+## 🧩 Future Enhancements
+
+* Advanced visual analytics
+* Multi-repo comparison
+* Real-time notifications
+* CI/CD integration insights
+
+---
+
+## 🤝 Contributing
+
+Feel free to fork, improve, and submit PRs 🚀
+
+---
+
+## 📄 License
+
+This project is open-source and available under the MIT License.
